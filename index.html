@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ALFY</title>
+    <meta name="description" content="ALFY: player de música com busca, fila de reprodução, upload de arquivo local e tema personalizável." />
+    <link rel="icon" type="image/png" href="assets/icone.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="aplicativo">
+      <header class="barra-topo">
+        <div class="marca">
+          <div class="marca-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M6 8.5c4.8-2.2 7.2-2.2 12 0"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M7.5 12c3.7-1.6 5.3-1.6 9 0"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                opacity=".85"
+              />
+              <path
+                d="M9 15.5c2.6-1 3.4-1 6 0"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                opacity=".7"
+              />
+            </svg>
+          </div>
+
+          <div class="marca-texto">
+            <div class="marca-nome">ALFY</div>
+            <div class="marca-sub">By: Franklin Dev</div>
+          </div>
+        </div>
+
+        <button
+          class="botao-icone"
+          id="botaoIrMomento"
+          type="button"
+          title="Ir para Músicas do momento"
+        >
+          <svg class="icone" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M3 17l7-7 4 4 7-7"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M14 7h7v7"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="esconder-no-mobile">Do momento</span>
+        </button>
+      </header>
+
+      <main class="layout">
+        <section class="cartao cartao-reprodutor" aria-label="Reprodutor de música">
+          <header class="cabecalho-cartao">
+            <h2>Agora tocando</h2>
+            <div class="chip" id="chipAgora">Pronto</div>
+          </header>
+
+          <div class="reprodutor">
+            <img
+              id="capa"
+              class="capa"
+              src="assets/capa_padrão.png"
+              alt="Capa da música"
+            />
+
+            <div class="meta">
+              <div class="titulo" id="titulo">Escolha uma música pra começar 🎧</div>
+              <div class="subtitulo" id="subtitulo">
+                Pesquise, veja as do momento ou envie um arquivo local.
+              </div>
+
+              <audio id="audio" controls></audio>
+
+              <div class="controles" role="group" aria-label="Controles de reprodução">
+                <button class="botao" id="botaoAnterior" type="button" title="Anterior">
+                  <svg class="icone" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M11 19l-9-7 9-7v14Z" fill="currentColor" />
+                    <path
+                      d="M22 5v14"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span class="esconder-no-mobile">Anterior</span>
+                </button>
+
+                <button
+                  class="botao principal"
+                  id="botaoTocar"
+                  type="button"
+                  title="Tocar/Pausar"
+                >
+                  <svg
+                    class="icone"
+                    id="iconeTocar"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 5v14l11-7-11-7Z" fill="currentColor" />
+                  </svg>
+                  <span id="textoTocar">Tocar</span>
+                </button>
+
+                <button class="botao" id="botaoProxima" type="button" title="Próxima">
+                  <svg class="icone" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M13 5l9 7-9 7V5Z" fill="currentColor" />
+                    <path
+                      d="M2 5v14"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span class="esconder-no-mobile">Próxima</span>
+                </button>
+              </div>
+
+              <div class="upload">
+                <label class="botao fantasma arquivo">
+                  <input type="file" id="inputUpload" accept="audio/*" />
+                  <svg class="icone" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M12 3v10"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M8 7l4-4 4 4"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Enviar música
+                </label>
+
+                <button class="botao fantasma" id="botaoParar" type="button">
+                  <svg class="icone" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" />
+                  </svg>
+                  Parar
+                </button>
+              </div>
+
+              <section class="fila" aria-label="Fila de reprodução">
+                <div class="fila-cabecalho">
+                  <span>Fila</span>
+                  <button class="link" id="botaoLimparFila" type="button">limpar</button>
+                </div>
+                <div class="fila-lista" id="listaFila"></div>
+              </section>
+            </div>
+          </div>
+
+          <div class="acoes-topo">
+            <div class="tema">
+              <button
+                class="botao-icone"
+                id="botaoMenuTema"
+                type="button"
+                aria-label="Abrir opções de tema"
+              >
+                <span class="ponto-tema" id="pontoTema"></span>
+                <span class="esconder-no-mobile">Tema</span>
+                <svg class="icone" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M7 10l5 5 5-5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <div
+                class="tema-pop"
+                id="popTema"
+                role="dialog"
+                aria-label="Configurações de tema"
+              >
+                <div class="tema-linha">
+                  <div class="rotulo">Cor do tema</div>
+                  <input id="seletorTema" type="color" aria-label="Selecionar cor do tema" />
+                </div>
+
+                <div class="tema-linha">
+                  <div class="rotulo">Cores prontas</div>
+                  <div class="presets" id="listaPresetsTema"></div>
+                </div>
+
+                <div class="tema-linha">
+                  <button id="botaoResetTema" class="botao fantasma" type="button">
+                    <svg class="icone" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M21 12a9 9 0 1 1-3-6.7"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M21 3v7h-7"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    Voltar ao padrão
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cartao cartao-conteudo" aria-label="Conteúdo de músicas">
+          <nav class="abas" aria-label="Abas">
+            <button class="aba ativa" data-aba="momento" type="button">
+              <svg class="icone" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 17l7-7 4 4 7-7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M14 7h7v7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Músicas do momento
+            </button>
+
+            <button class="aba" data-aba="buscar" type="button">
+              <svg class="icone" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M21 21l-4.3-4.3"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              Buscar
+            </button>
+
+            <button class="aba" data-aba="biblioteca" type="button">
+              <svg class="icone" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M7 4h10a2 2 0 0 1 2 2v14l-7-3-7 3V6a2 2 0 0 1 2-2Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Minha biblioteca
+            </button>
+          </nav>
+
+          <section class="painel-aba" id="aba-momento">
+            <header class="cabecalho-painel">
+              <div>
+                <h3>Top</h3>
+                <p class="muted">...</p>
+              </div>
+
+              <button class="botao fantasma" id="botaoAtualizarMomento" type="button">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M21 12a9 9 0 1 1-3-6.7"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M21 3v7h-7"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Atualizar
+              </button>
+            </header>
+
+            <div class="lista-grade" id="listaMomento"></div>
+          </section>
+
+          <section class="painel-aba escondido" id="aba-buscar">
+            <header class="cabecalho-painel">
+              <div>
+                <h3>Buscar músicas</h3>
+                <p class="muted">Digite o nome da música</p>
+              </div>
+            </header>
+
+            <form class="barra-busca" id="formBuscar">
+              <div class="campo">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M21 21l-4.3-4.3"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                <input
+                  id="inputBuscar"
+                  type="text"
+                  placeholder="Ex: Anitta, Matuê, The Weeknd..."
+                />
+              </div>
+
+              <button class="botao principal" type="submit">Buscar</button>
+            </form>
+
+            <div class="lista-grade" id="listaBuscar"></div>
+          </section>
+
+          <section class="painel-aba escondido" id="aba-biblioteca">
+            <header class="cabecalho-painel">
+              <div>
+                <h3>Biblioteca local</h3>
+                <p class="muted">
+                  Arquivos enviados aparecem aqui enquanto a página estiver aberta.
+                </p>
+              </div>
+            </header>
+
+            <div class="lista-grade" id="listaBiblioteca"></div>
+          </section>
+        </section>
+      </main>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
